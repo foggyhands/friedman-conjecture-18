@@ -21,31 +21,6 @@ Therefore the exponent is at least 1,000,000,002. The decimal length is at least
 
 Run with GCC on a 64-bit Linux system.
 
-```sh
-g++ -O3 check.cpp -o check && ./check
-g++ -O3 independent.cpp -o independent && ./independent
-lean Grid.lean
-```
-
-## Candidate ranking
-
-These are ten individual targets from the [archive](https://erich-friedman.github.io/mathmagic/unsolved.html), including related cases. They have unresolved listings, with no guarantee of current worldwide status. Rank estimates the chance of useful partial progress in one short round. Lean difficulty concerns checking a successful construction or bound.
-
-|Rank|Question|First approach|Lean|
-|---|---|---|---|
-|1|[#18](https://erich-friedman.github.io/mathmagic/0611.html) Nontrivial power-of-seven grid?|Decimal suffixes|Moderate|
-|2|[#30](https://erich-friedman.github.io/mathmagic/1018.html) Distinct positive labels for the eight-cell shape with equal row sums and equal column products?|Enumerate sums and divisors|Low|
-|3|[#34](https://erich-friedman.github.io/mathmagic/0520.html) Can a connected tile made of squares of sides 1, 2, 6 tile a rectangle?|Enumerate placements and search strips|Moderate|
-|4|Same question for 1, 3, 6|Search strips|Moderate|
-|5|Same question for 1, 4, 6|Search strips|Moderate|
-|6|[May 2020](https://erich-friedman.github.io/mathmagic/0520.html) Same question for two squares of sides 4 and 7|Boundary constraints|Moderate|
-|7|[#26](https://erich-friedman.github.io/mathmagic/0716.html) Can a connected mix of triominoes and tetrominoes have each piece touching neighbors of total area four times its own?|Enumerate local contacts|Moderate|
-|8|[#22](https://erich-friedman.github.io/mathmagic/0614.html) Polycube with every face of area three?|Search small boxes|High|
-|9|[#28](https://erich-friedman.github.io/mathmagic/0218.html) Consecutive integers with prime exponent multisets {2,2} then {3,2}?|Factor the square plus one|Moderate|
-|10|Same question with {3,2} twice|Congruence restrictions|Moderate|
-
-The two prime signature cases already have a reported search to 10^17. The original monthly pages matter. For example the archive still asks about a shorter family in #16, but [June 2008](https://erich-friedman.github.io/mathmagic/0608.html) reports a three-term family. The May 2020 page also retires several cases from #34.
-
 ## Lean scope
 
 Lean 4.14.0 with Std checked Grid.lean. The theorem bottomRow proves the exponent is at least **16,386** given an exponent of at least two and the column condition for each nonzero row digit. It checks the first 16,384 exponents starting at two using 17 trailing places and kernel reduction. The only axioms reported were propext, Classical.choice and Quot.sound. The geometric reduction to these hypotheses, larger C++ search and length calculation are outside the formal proof.
