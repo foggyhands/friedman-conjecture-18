@@ -1,0 +1,8 @@
+4 allowed trailing digits at n=100
+8 allowed trailing digits at n=5000
+12 allowed trailing digits at n=86500
+16 allowed trailing digits at n=265500
+20 allowed trailing digits at n=33569501
+24 allowed trailing digits at n=38759501
+28 allowed trailing digits at n=691895000
+All exponents excluded.
